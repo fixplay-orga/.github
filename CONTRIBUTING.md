@@ -21,11 +21,12 @@ alle anderen Repositories die Rechte des Eigentümers.
 
 ## Release
 
-Versionen werden über Git-Tags ausgeliefert (`v*` im Backend, in der
-Backup-Seite und im diagnoseTool, `web-v*` für Web-Images). Nicht eigenmächtig
-taggen oder veröffentlichen.
+Versionen werden über Git-Tags veröffentlicht: `v*` für Backend, Backup-Seite
+und diagnoseTool, `web-v*` für die Web-Images. Die Admin-APK entsteht bei jedem
+Push auf `master` als GitHub-Release `v1.0.N`. Nicht eigenmächtig taggen oder
+veröffentlichen.
 
-Die Tags bauen in GitHub Actions Container-Images und legen ein GitHub-Release
-an. Ausgerollt wird über **Coolify**, das die fertigen Images aus GHCR zieht —
-es gibt keinen SSH- oder Compose-Deploy aus der CI. Details stehen im
+Die Release-Workflows bauen die Container-Images und legen die GitHub-Releases
+an. Die Web-Dienste rollt **Coolify** aus, das die fertigen Images aus GHCR
+zieht — es gibt keinen SSH- oder Compose-Deploy aus der CI. Details stehen im
 [Organisationsprofil](profile/README.md#deployment-mit-coolify).

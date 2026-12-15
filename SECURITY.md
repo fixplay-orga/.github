@@ -4,7 +4,7 @@
 
 Diese Richtlinie gilt für alle Repositories der Organisation
 [`fixplay-orga`](https://github.com/fixplay-orga) und die betriebenen Dienste
-(fixplay.de, partners.fixplay.de, Admin-API, Werkstatt-Tools und Apps).
+(fixplay.de, partners.fixplay-intranet.de, Admin-API, Werkstatt-Tools und Apps).
 
 ## Schwachstellen melden
 
