@@ -79,6 +79,7 @@ flowchart LR
 
   subgraph Intern["Intern (VPN)"]
     ADMIN["Admin-Dashboard<br/>Vue 3 · Capacitor (Android)"]
+    QL["QL-700 Printserver<br/>Etiketten"]
   end
 
   subgraph Backend["Go-Backend"]
@@ -96,7 +97,6 @@ flowchart LR
     KI["KI-Bewertung<br/>Sourcing-Eval"]
   end
 
-  QL["QL-700 Printserver<br/>Etiketten"]
   SCR["Kleinanzeigen-Sourcing<br/>Go · Vue 3 · lokal"]
   SCRDB[("MongoDB<br/>lokal")]
   KLZ["kleinanzeigen.de"]
@@ -119,7 +119,7 @@ flowchart LR
   ADM --> SELL
   ADM --> KI
 
-  ADMIN -->|direkt im Netz| QL
+  ADMIN --> QL
 
   SCR --> KLZ
   SCR --> SCRDB
@@ -156,7 +156,7 @@ flowchart LR
 | [`fixplay-backup`](https://github.com/fixplay-orga/fixplay-backup) | Wartungs- und Ausweichseite für fixplay.de | Statisches HTML · nginx | Image `fixplay-backup` (`v*`, `latest`, `main`, `sha-*`) |
 | [`fixplay-diagnoseTool`](https://github.com/fixplay-orga/fixplay-diagnoseTool) | Desktop-Tool für NOR-Flash, UART, I²C und Controller-Diagnose | Tauri v2 · Rust · Svelte 5 | GitHub Releases (Windows/Linux) · AUR · `latest.json` |
 | [`fixplay-kleinanzeigen-scraper`](https://github.com/fixplay-orga/fixplay-kleinanzeigen-scraper) | Internes Kleinanzeigen-Sourcing inkl. KI-Bewertung | Go · Echo · MongoDB · Vue 3 · PrimeVue 3 | Lokal per Docker Compose (keine Images/Releases) |
-| [`ql700-printserver`](https://github.com/fixplay-orga/ql700-printserver) | Etikettendruck-Server für den Brother QL-700 | Python · FastAPI · pyusb | systemd auf Raspberry Pi 3 (`label-printer001.fixplay.de`) |
+| [`ql700-printserver`](https://github.com/fixplay-orga/ql700-printserver) | Etikettendruck-Server für den Brother QL-700 | Python · FastAPI · pyusb | systemd auf Raspberry Pi 3 (nur im VPN erreichbar) |
 | [`.github`](https://github.com/fixplay-orga/.github) | Organisationsprofil und Community-Dateien | Markdown | GitHub |
 
 Default-Branches: `main` in Backend, Frontend, Partner-Portal, Backup,
@@ -237,8 +237,8 @@ SSH- oder Compose-Deploy aus der CI gibt es nicht mehr.
   deployen. Die historischen Tags bleiben in GHCR erhalten.
 - **Netz:** fixplay.de (inklusive Public API unter `fixplay.de/api`) und das
   Partner-Portal unter `partners.fixplay-intranet.de` sind öffentlich;
-  Admin-Dashboard, Admin-API und interne Bereiche liegen hinter dem
-  WireGuard-VPN.
+  Admin-Dashboard, Admin-API, der Etikettendrucker und interne Bereiche
+  liegen hinter dem WireGuard-VPN.
 
 ## Arbeitsweise
 
