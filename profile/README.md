@@ -91,7 +91,7 @@ flowchart LR
     DB[("MongoDB")]
     PAY["Mollie<br/>Zahlungen"]
     SHIP["Sendcloud / DHL<br/>Versand"]
-    S3["Cloudflare R2<br/>Dokumente"]
+    S3["Eigener S3-Speicher<br/>Dokumente"]
     BROWSE["eBay Browse<br/>Sourcing"]
     SELL["eBay Sell<br/>Angebote"]
     KI["KI-Bewertung<br/>Sourcing-Eval"]
